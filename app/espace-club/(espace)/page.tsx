@@ -1,3 +1,4 @@
+import { imageLocale } from "@/lib/images";
 import Link from "next/link";
 import { Formulaire } from "@/components/admin/Formulaire";
 import { ChampPhoto } from "@/components/ChampPhoto";
@@ -44,7 +45,7 @@ export default async function MonClub() {
       <div className="card">
         <h3 style={{ marginBottom: 12 }}>Profil du club</h3>
         <div className="profil-club">
-          {club.logo_url ? <img className="logo-club grand" src={club.logo_url} alt={`Logo ${club.nom}`} /> : <span className="logo-club grand vide" style={{ background: club.couleur }}>{club.sigle}</span>}
+          {club.logo_url ? <img className="logo-club grand" src={imageLocale(club.logo_url)!} alt={`Logo ${club.nom}`} /> : <span className="logo-club grand vide" style={{ background: club.couleur }}>{club.sigle}</span>}
           <div>
             <b>{club.nom}</b>
             <p className="small">

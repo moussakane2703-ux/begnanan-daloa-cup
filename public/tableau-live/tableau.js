@@ -182,11 +182,18 @@
 
   // ---------- Pièces communes ----------
 
+  // Logos hébergés par le site : lus depuis l'adresse de la page (l'ancienne adresse vercel.app
+  // enregistrée dans la base peut être lente ou bloquée).
+  function local(url) {
+    var m = /^https?:\/\/(?:begnanan-daloa-cup\.vercel\.app|(?:www\.)?begnanandaloacup\.com)(\/.*)$/i.exec(url || "");
+    return m ? m[1] : url;
+  }
+
   function blason(club, classe) {
     var b = el("div", "blason " + (classe || ""));
     if (club && club.logo_url) {
       var img = el("img");
-      img.src = club.logo_url;
+      img.src = local(club.logo_url);
       img.alt = "";
       img.onerror = function () { b.removeChild(img); b.textContent = club.sigle; b.style.background = club.couleur; };
       b.appendChild(img);
@@ -385,7 +392,7 @@
       var rang = { principal: 0, officiel: 1, soutien: 2 };
       partenaires = l.sort(function (a, b) { return rang[a.niveau] - rang[b.niveau]; });
       // Logos chargés d'avance : pas d'image vide pendant le live.
-      partenaires.forEach(function (p) { new Image().src = p.logo_url; });
+      partenaires.forEach(function (p) { new Image().src = local(p.logo_url); });
       if (!PLEIN) tournerSponsor();
     }).catch(function () {});
   }
@@ -395,7 +402,7 @@
     rangSponsor++;
     sponsor.classList.add("cache");
     setTimeout(function () {
-      refs.spImg.src = p.logo_url;
+      refs.spImg.src = local(p.logo_url);
       refs.spNom.textContent = p.nom;
       refs.spLabel.textContent = p.niveau === "principal" ? "Partenaire principal" : "Partenaire officiel";
       sponsor.classList.remove("cache");
@@ -494,7 +501,7 @@
     partenaires.slice(debut, debut + parPage).forEach(function (p) {
       var cadre = el("div", "plein-logo-partenaire");
       var img = el("img");
-      img.src = p.logo_url;
+      img.src = local(p.logo_url);
       img.alt = p.nom;
       cadre.appendChild(img);
       refs.pleinLogos.appendChild(cadre);

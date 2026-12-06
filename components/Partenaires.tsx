@@ -1,4 +1,5 @@
 import { getPartenaires } from "@/lib/data";
+import { imageLocale } from "@/lib/images";
 import type { Partenaire } from "@/lib/types";
 
 /** Logo et nom, cliquables s'il y a un lien vers le site du partenaire. */
@@ -6,7 +7,7 @@ function Logo({ p }: { p: Partenaire }) {
   const img = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.logo_url} alt="" loading="lazy" />
+      <img src={imageLocale(p.logo_url)!} alt="" loading="lazy" />
       <span className="partenaire-nom">{p.nom}</span>
     </>
   );
