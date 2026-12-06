@@ -1,3 +1,4 @@
+import { imageLocale } from "@/lib/images";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSaison } from "@/lib/data";
@@ -42,7 +43,7 @@ export default async function VerifierLicence({ params, searchParams }: { params
               {/* La photo permet de contrôler l'identité au stade. */}
               {licence.photo_url && <img className="verif-photo" src={licence.photo_url} alt={`${licence.prenoms} ${licence.nom}`} />}
               <h2 style={{ fontSize: "1.6rem" }}>{licence.prenoms} {licence.nom}</h2>
-              <p className="lic-club">{licence.logo_url && <img src={licence.logo_url} alt="" />}{licence.club}{licence.poste ? ` · ${licence.poste}` : ""}</p>
+              <p className="lic-club">{licence.logo_url && <img src={imageLocale(licence.logo_url)!} alt="" />}{licence.club}{licence.poste ? ` · ${licence.poste}` : ""}</p>
               <p className="small mono">{licence.numero} · saison {saison}</p>
               {!licence.active && (
                 <p className="small">

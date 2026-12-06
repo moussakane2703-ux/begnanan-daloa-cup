@@ -1,3 +1,4 @@
+import { imageLocale } from "@/lib/images";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { OngletsAdmin } from "@/app/admin/(espace)/OngletsAdmin";
@@ -31,7 +32,7 @@ export default async function EspaceClub({ children }: { children: React.ReactNo
       <section className="dash-head">
         <div className="wrap">
           <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            {club?.logo_url && <img className="logo-club" src={club.logo_url} alt="" />}
+            {club?.logo_url && <img className="logo-club" src={imageLocale(club.logo_url)!} alt="" />}
             <div>
               <div className="eyebrow" style={{ color: "var(--gold)" }}>Espace club · {club?.nom}</div>
               <h2>{orga.consultation ? `Espace de ${club?.nom ?? "ce club"}` : `Bonjour ${orga.nom}`}</h2>

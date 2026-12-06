@@ -1,14 +1,8 @@
+import { imageLocale } from "@/lib/images";
 import type { Club, Partenaire } from "@/lib/types";
 
-/**
- * Adresse d'image utilisable sur une affiche : les logos hébergés par le site sont lus depuis la même
- * adresse que la page (sinon le navigateur refuse de les copier dans l'image).
- */
-export function imageAffiche(url: string | null | undefined) {
-  if (!url) return null;
-  const local = url.match(/^https:\/\/(?:begnanan-daloa-cup\.vercel\.app|(?:www\.)?begnanandaloacup\.com)(\/.*)$/);
-  return local ? local[1] : url;
-}
+/** Adresse d'image utilisable sur une affiche : même adresse que la page (sinon le navigateur refuse de la copier). */
+export const imageAffiche = imageLocale;
 
 /** Logo d'un club en grand, sur pastille blanche (ou sigle aux couleurs du club). */
 export function LogoAffiche({ club, taille }: { club?: Club; taille: number }) {
