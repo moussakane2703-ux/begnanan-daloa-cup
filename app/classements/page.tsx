@@ -39,7 +39,9 @@ function Tableau() {
 export default async function Classements() {
   const [lignes, buteurs, clubs] = await Promise.all([getClassement(), getButeurs(), getClubs()]);
   const index = parId(clubs);
-  const meilleurs = buteurs.filter((b) => b.buts > 0).sort((a, b) => b.buts - a.buts || a.joueur_nom.localeCompare(b.joueur_nom, "fr")).slice(0, 10);
+  const meilleurs = buteurs.filter((b) => b.buts > 0).sort((a, b) => b.buts - a.buts || a.joueur_nom.localeCompare(b.joueur_nom, "fr"));
+  // Tous les buteurs sont listés ; rang partagé en cas d'égalité (1, 2, =, =…).
+  const rangs = meilleurs.map((b) => meilleurs.findIndex((x) => x.buts === b.buts) + 1);
   const sanctions = buteurs.filter((b) => b.jaunes + b.rouges > 0).sort((a, b) => b.rouges - a.rouges || b.jaunes - a.jaunes).slice(0, 10);
 
   return (
@@ -80,7 +82,7 @@ export default async function Classements() {
                       <tbody>
                         {meilleurs.map((b, i) => (
                           <tr key={b.joueur_nom + b.club_id}>
-                            <td className="rank">{i + 1}</td>
+                            <td className="rank">{i === 0 || rangs[i] !== rangs[i - 1] ? rangs[i] : "="}</td>
                             <td><b>{b.joueur_nom}</b> <span className="small">{index.get(b.club_id)?.nom}</span></td>
                             <td className="n pts">{b.buts}</td>
                           </tr>
