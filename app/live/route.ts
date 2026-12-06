@@ -46,7 +46,7 @@ export function GET(request: Request) {
 <body class="format-${echapper(format)} fond-${echapper(fond)}">
 <div id="scene" class="scene"></div>
 <script id="config" type="application/json">${json}</script>
-<script src="/tableau-live/tableau.js?v=2"></script>
+<script src="/tableau-live/tableau.js?v=3"></script>
 </body>
 </html>`;
   return new Response(html, {

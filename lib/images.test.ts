@@ -14,3 +14,9 @@ test("imageLocale : les autres adresses ne changent pas", () => {
   assert.equal(imageLocale("data:image/webp;base64,AAAA"), "data:image/webp;base64,AAAA");
   assert.equal(imageLocale(null), null);
 });
+
+test("imageLocale : les photos Supabase passent par le site", () => {
+  const base = "https://abc.supabase.co";
+  assert.equal(imageLocale(`${base}/storage/v1/object/public/photos/demandes/x/y.jpg`, base), "/stockage/photos/demandes/x/y.jpg");
+  assert.equal(imageLocale("https://autre.supabase.co/storage/v1/object/public/photos/a.jpg", base), "https://autre.supabase.co/storage/v1/object/public/photos/a.jpg");
+});

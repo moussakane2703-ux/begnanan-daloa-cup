@@ -186,7 +186,9 @@
   // enregistrée dans la base peut être lente ou bloquée).
   function local(url) {
     var m = /^https?:\/\/(?:begnanan-daloa-cup\.vercel\.app|(?:www\.)?begnanandaloacup\.com)(\/.*)$/i.exec(url || "");
-    return m ? m[1] : url;
+    if (m) return m[1];
+    var prefixe = C.url ? C.url.replace(/\/$/, "") + "/storage/v1/object/public/" : "";
+    return prefixe && url && url.indexOf(prefixe) === 0 ? "/stockage/" + url.slice(prefixe.length) : url;
   }
 
   function blason(club, classe) {
