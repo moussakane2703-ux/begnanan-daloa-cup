@@ -37,4 +37,19 @@ export const COTE_DROIT = {
   demie: { code: "Demie 2", date: "Lun. 28/12 · 17 h", equipes: ["Vainq. quart 2", "Vainq. quart 4"] },
 } satisfies Record<string, RencontreFinale[] | RencontreFinale>;
 
+/**
+ * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules).
+ * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
+ * Au 10/12/2026 : poules A, B et C terminées. Team Gboguhé est qualifié en poule F
+ * mais son rang (1er ou 2e) ne sera connu que le 13/12, donc il n'est pas encore placé.
+ */
+export const QUALIFIES: Record<string, string> = {
+  "1er A": "Soweto MC",
+  "2e A": "Orly MC",
+  "1er B": "Abattoire FC",
+  "2e B": "Super Junior d'Huberson",
+  "1er C": "Shangaï FC",
+  "2e C": "J.U.D MC",
+};
+
 export const FINALE: RencontreFinale = { code: "Finale", date: "Ven. 1er janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };

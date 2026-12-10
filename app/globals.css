@@ -955,6 +955,8 @@ a.partenaire:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .tf-tete{background:var(--gold);color:#111;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;padding:5px 9px;font-size:.68rem;font-weight:700;text-transform:uppercase}
 .tf-eq{padding:7px 10px;font-weight:800;color:var(--pitch);font-size:.88rem;text-transform:uppercase}
 .tf-eq+.tf-eq{border-top:1px solid var(--line)}
+.tf-eq.tf-ok{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(245,196,0,.10)}
+.tf-eq.tf-ok small{flex:none;font-size:.62rem;font-weight:800;color:#fff;background:var(--pitch);border-radius:5px;padding:2px 5px}
 .tf-finale{border:3px solid var(--gold)}
 .tf-finale .tf-tete{flex-direction:column;align-items:center;white-space:normal;text-align:center}
 .tf-finale .tf-tete b{font-family:var(--f-display);font-size:1.3rem;letter-spacing:.08em}

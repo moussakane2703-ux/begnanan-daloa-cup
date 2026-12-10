@@ -1,11 +1,23 @@
-import { COTE_DROIT, COTE_GAUCHE, FINALE, type RencontreFinale } from "@/lib/phasesFinales";
+import { COTE_DROIT, COTE_GAUCHE, FINALE, QUALIFIES, type RencontreFinale } from "@/lib/phasesFinales";
+
+/** Une ligne d'équipe : le nom du qualifié s'il est connu, sinon la place (« 1er A »). */
+function Equipe({ place }: { place: string }) {
+  const nom = QUALIFIES[place];
+  if (!nom) return <div className="tf-eq">{place}</div>;
+  return (
+    <div className="tf-eq tf-ok">
+      <span>{nom}</span>
+      <small>{place}</small>
+    </div>
+  );
+}
 
 function Rencontre({ r, finale }: { r: RencontreFinale; finale?: boolean }) {
   return (
     <div className={`tf-match${finale ? " tf-finale" : ""}`}>
       <div className="tf-tete"><b>{r.code}</b><span>{r.date}</span></div>
-      <div className="tf-eq">{r.equipes[0]}</div>
-      <div className="tf-eq">{r.equipes[1]}</div>
+      <Equipe place={r.equipes[0]} />
+      <Equipe place={r.equipes[1]} />
     </div>
   );
 }
