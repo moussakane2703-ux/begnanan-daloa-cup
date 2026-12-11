@@ -21,7 +21,7 @@ export const COTE_GAUCHE = {
     { code: "Quart 1", date: "Mer. 23/12 · 16 h", equipes: ["Vainq. 8e 1", "Vainq. 8e 3"] },
     { code: "Quart 3", date: "Ven. 25/12 · 16 h", equipes: ["Vainq. 8e 5", "Vainq. 8e 7"] },
   ],
-  demie: { code: "Demie 1", date: "Lun. 28/12 · 16 h", equipes: ["Vainq. quart 1", "Vainq. quart 3"] },
+  demie: { code: "Demie 1", date: "Dim. 27/12 · 16 h", equipes: ["Vainq. quart 1", "Vainq. quart 3"] },
 } satisfies Record<string, RencontreFinale[] | RencontreFinale>;
 
 /** Moitié droite du tableau (mène à la demie 2). */
@@ -36,7 +36,7 @@ export const COTE_DROIT = {
     { code: "Quart 2", date: "Jeu. 24/12 · 16 h", equipes: ["Vainq. 8e 2", "Vainq. 8e 4"] },
     { code: "Quart 4", date: "Sam. 26/12 · 16 h", equipes: ["Vainq. 8e 6", "Vainq. 8e 8"] },
   ],
-  demie: { code: "Demie 2", date: "Mar. 29/12 · 16 h", equipes: ["Vainq. quart 2", "Vainq. quart 4"] },
+  demie: { code: "Demie 2", date: "Lun. 28/12 · 16 h", equipes: ["Vainq. quart 2", "Vainq. quart 4"] },
 } satisfies Record<string, RencontreFinale[] | RencontreFinale>;
 
 /**
