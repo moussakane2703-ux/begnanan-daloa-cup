@@ -1,4 +1,6 @@
 // Tableau des phases finales (des 8es à la finale), validé par le comité le 17/11/2026.
+// Dates mises à jour le 11/12/2026 : un seul match par jour à 16 h, 8es à partir du mardi 15 décembre,
+// finale le dimanche 3 janvier 2027.
 // Les 2 premiers de chaque poule sont qualifiés ; un 1er et un 2e d'une même poule ne peuvent se retrouver qu'en finale.
 
 export interface RencontreFinale {
@@ -10,31 +12,48 @@ export interface RencontreFinale {
 /** Moitié gauche du tableau (mène à la demie 1). */
 export const COTE_GAUCHE = {
   huitiemes: [
-    { code: "8e 1", date: "Jeu. 17/12 · 15 h", equipes: ["1er A", "2e B"] },
-    { code: "8e 3", date: "Ven. 18/12 · 15 h", equipes: ["1er C", "2e D"] },
-    { code: "8e 5", date: "Sam. 19/12 · 15 h", equipes: ["1er E", "2e F"] },
-    { code: "8e 7", date: "Dim. 20/12 · 15 h", equipes: ["1er G", "2e H"] },
+    { code: "8e 1", date: "Mar. 15/12 · 16 h", equipes: ["1er A", "2e B"] },
+    { code: "8e 3", date: "Jeu. 17/12 · 16 h", equipes: ["1er C", "2e D"] },
+    { code: "8e 5", date: "Sam. 19/12 · 16 h", equipes: ["1er E", "2e F"] },
+    { code: "8e 7", date: "Lun. 21/12 · 16 h", equipes: ["1er G", "2e H"] },
   ],
   quarts: [
-    { code: "Quart 1", date: "Mer. 23/12 · 15 h", equipes: ["Vainq. 8e 1", "Vainq. 8e 3"] },
-    { code: "Quart 3", date: "Jeu. 24/12 · 15 h", equipes: ["Vainq. 8e 5", "Vainq. 8e 7"] },
+    { code: "Quart 1", date: "Mer. 23/12 · 16 h", equipes: ["Vainq. 8e 1", "Vainq. 8e 3"] },
+    { code: "Quart 3", date: "Ven. 25/12 · 16 h", equipes: ["Vainq. 8e 5", "Vainq. 8e 7"] },
   ],
-  demie: { code: "Demie 1", date: "Lun. 28/12 · 15 h", equipes: ["Vainq. quart 1", "Vainq. quart 3"] },
+  demie: { code: "Demie 1", date: "Dim. 27/12 · 16 h", equipes: ["Vainq. quart 1", "Vainq. quart 3"] },
 } satisfies Record<string, RencontreFinale[] | RencontreFinale>;
 
 /** Moitié droite du tableau (mène à la demie 2). */
 export const COTE_DROIT = {
   huitiemes: [
-    { code: "8e 2", date: "Jeu. 17/12 · 17 h", equipes: ["1er B", "2e A"] },
-    { code: "8e 4", date: "Ven. 18/12 · 17 h", equipes: ["1er D", "2e C"] },
-    { code: "8e 6", date: "Sam. 19/12 · 17 h", equipes: ["1er F", "2e E"] },
-    { code: "8e 8", date: "Dim. 20/12 · 17 h", equipes: ["1er H", "2e G"] },
+    { code: "8e 2", date: "Mer. 16/12 · 16 h", equipes: ["1er B", "2e A"] },
+    { code: "8e 4", date: "Ven. 18/12 · 16 h", equipes: ["1er D", "2e C"] },
+    { code: "8e 6", date: "Dim. 20/12 · 16 h", equipes: ["1er F", "2e E"] },
+    { code: "8e 8", date: "Mar. 22/12 · 16 h", equipes: ["1er H", "2e G"] },
   ],
   quarts: [
-    { code: "Quart 2", date: "Mer. 23/12 · 17 h", equipes: ["Vainq. 8e 2", "Vainq. 8e 4"] },
-    { code: "Quart 4", date: "Jeu. 24/12 · 17 h", equipes: ["Vainq. 8e 6", "Vainq. 8e 8"] },
+    { code: "Quart 2", date: "Jeu. 24/12 · 16 h", equipes: ["Vainq. 8e 2", "Vainq. 8e 4"] },
+    { code: "Quart 4", date: "Sam. 26/12 · 16 h", equipes: ["Vainq. 8e 6", "Vainq. 8e 8"] },
   ],
-  demie: { code: "Demie 2", date: "Lun. 28/12 · 17 h", equipes: ["Vainq. quart 2", "Vainq. quart 4"] },
+  demie: { code: "Demie 2", date: "Lun. 28/12 · 16 h", equipes: ["Vainq. quart 2", "Vainq. quart 4"] },
 } satisfies Record<string, RencontreFinale[] | RencontreFinale>;
 
-export const FINALE: RencontreFinale = { code: "Finale", date: "Ven. 1er janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
+/**
+ * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules), avec leur logo dans /public/clubs.
+ * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
+ * Au 11/12/2026 : poules A, B, C et D terminées (D : Sissoko devant Albiceleste à la confrontation directe).
+ * Team Gboguhé est qualifié en poule F mais son rang ne sera connu que le 13/12.
+ */
+export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
+  "1er A": { nom: "Soweto MC", logo: "/clubs/soweto-mc.webp" },
+  "2e A": { nom: "Orly MC", logo: "/clubs/orly-mc.webp" },
+  "1er B": { nom: "Abattoire FC", logo: "/clubs/abattoire-fc.webp" },
+  "2e B": { nom: "Super Junior d'Huberson", logo: "/clubs/super-junior-huberson.webp" },
+  "1er C": { nom: "Shangaï FC", logo: "/clubs/shangai-fc.webp" },
+  "2e C": { nom: "J.U.D MC", logo: "/clubs/j-u-d-mc.webp" },
+  "1er D": { nom: "Phéno Star", logo: "/clubs/pheno-star.webp" },
+  "2e D": { nom: "FC Sissoko", logo: "/clubs/fc-sissoko.webp" },
+};
+
+export const FINALE: RencontreFinale = { code: "Finale", date: "Dim. 3 janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
