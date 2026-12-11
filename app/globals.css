@@ -945,21 +945,36 @@ a.partenaire:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .aff-banc span{font-weight:800;color:#f7d417;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
 .compo-form{display:grid;gap:12px;margin-top:12px}.compo-form select{min-height:38px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);padding:4px 8px}
 
-/* Tableau des phases finales (page Matchs) */
-.tf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
-.tf{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:14px;min-width:1120px}
-.tf-tour{display:flex;flex-direction:column}
-.tf-titre{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--earth);text-align:center;margin-bottom:10px;font-size:1rem}
-.tf-col{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
-.tf-match{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.tf-tete{background:var(--gold);color:#111;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;padding:5px 9px;font-size:.68rem;font-weight:700;text-transform:uppercase}
-.tf-eq{padding:7px 10px;font-weight:800;color:var(--pitch);font-size:.88rem;text-transform:uppercase}
-.tf-eq+.tf-eq{border-top:1px solid var(--line)}
-.tf-eq.tf-ok{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(245,196,0,.10)}
-.tf-eq.tf-ok small{flex:none;font-size:.62rem;font-weight:800;color:#fff;background:var(--pitch);border-radius:5px;padding:2px 5px}
-.tf-finale{border:3px solid var(--gold)}
-.tf-finale .tf-tete{flex-direction:column;align-items:center;white-space:normal;text-align:center}
-.tf-finale .tf-tete b{font-family:var(--f-display);font-size:1.3rem;letter-spacing:.08em}
-.tf-finale .tf-eq{text-align:center}
+/* Tableau des phases finales (page Matchs), sur le modèle de l'affiche officielle */
+.tfx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;border-radius:18px}
+.tfx{container-type:inline-size;min-width:960px}
+.tfx-in{--u:calc(100cqw / 2000);position:relative;width:100%;aspect-ratio:2000/1250;overflow:hidden;border-radius:18px;font-family:Montserrat,system-ui,sans-serif;
+ background:radial-gradient(ellipse at 50% 40%,#1fae3c 0%,#0d7a26 45%,#063d14 100%)}
+.tfx-svg{position:absolute;inset:0;width:100%;height:100%}
+.tfx-in>*:not(.tfx-svg){position:absolute}
+.tfx-in [style*="--x"]{left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u))}
+.tfx-h1{top:calc(38 * var(--u));left:0;right:0;text-align:center;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:calc(84 * var(--u));letter-spacing:calc(3 * var(--u));color:#fff;text-shadow:0 calc(4 * var(--u)) 0 #063d14;line-height:1.1}
+.tfx-h1 span{color:#f5c400}
+.tfx-sous{top:calc(150 * var(--u));left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:calc(26 * var(--u));letter-spacing:calc(6 * var(--u));text-transform:uppercase;opacity:.92}
+.tfx-tour{text-align:center;font-family:var(--f-display);font-weight:900;font-size:calc(32 * var(--u));letter-spacing:calc(2 * var(--u));color:#f5c400;text-transform:uppercase}
+.tfx-logo{height:auto}
+.tfx-c{height:calc(var(--h) * var(--u));display:flex;flex-direction:column;background:#fff;border-radius:calc(14 * var(--u));overflow:hidden;box-shadow:0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(0,0,0,.35)}
+.tfx-t{flex:none;white-space:nowrap;background:#f5c400;color:#063d14;font-weight:800;font-size:calc(17 * var(--u));padding:calc(7 * var(--u)) calc(12 * var(--u));text-transform:uppercase;display:flex;justify-content:space-between}
+.tfx-eq{flex:1;display:flex;align-items:center;gap:calc(10 * var(--u));padding:0 calc(14 * var(--u));font-weight:900;color:#0b5c1f;font-size:calc(22 * var(--u));text-transform:uppercase;line-height:1.08}
+.tfx-eq+.tfx-eq{border-top:calc(2 * var(--u)) solid #e3eee5}
+.tfx-eq i{width:calc(12 * var(--u));height:calc(12 * var(--u));border-radius:50%;background:#11802c;flex:none}
+.tfx-att{color:#7a9a80}
+.tfx-ok{background:#fffbe6;font-size:calc(18 * var(--u))}
+.tfx-ok img{width:calc(34 * var(--u));height:calc(34 * var(--u));object-fit:contain;flex:none}
+.tfx-ok span{flex:1;min-width:0}
+.tfx-ok small{flex:none;font-size:calc(12 * var(--u));font-weight:800;color:#fff;background:#11802c;border-radius:calc(6 * var(--u));padding:calc(3 * var(--u)) calc(6 * var(--u))}
+.tfx-p .tfx-t{font-size:calc(14.5 * var(--u));padding:calc(8 * var(--u)) calc(10 * var(--u))}
+.tfx-p .tfx-eq{font-size:calc(19 * var(--u))}
+.tfx-f{border:calc(5 * var(--u)) solid #f5c400;border-radius:calc(20 * var(--u))}
+.tfx-f .tfx-t{flex-direction:column;align-items:center;padding:calc(10 * var(--u)) calc(8 * var(--u))}
+.tfx-f .tfx-t b{font-family:var(--f-display);font-weight:900;font-size:calc(46 * var(--u));letter-spacing:calc(4 * var(--u));line-height:1.05}
+.tfx-f .tfx-eq{justify-content:center;padding:calc(14 * var(--u))}
+.tfx-pied{bottom:calc(26 * var(--u));left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:calc(22 * var(--u))}
+.tfx-pied b{color:#f5c400}
 .direct-modifier{grid-column:1/-1}
 .direct-modifier summary{cursor:pointer;color:var(--muted)}
