@@ -41,7 +41,7 @@ export const COTE_DROIT = {
 /**
  * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules).
  * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
- * Au 10/12/2026 : poules A, B et C terminées. Team Gboguhé est qualifié en poule F
+ * Au 11/12/2026 : poules A, B, C et D terminées (D : Sissoko devant Albiceleste à la confrontation directe). Team Gboguhé est qualifié en poule F
  * mais son rang (1er ou 2e) ne sera connu que le 13/12, donc il n'est pas encore placé.
  */
 export const QUALIFIES: Record<string, string> = {
@@ -51,6 +51,8 @@ export const QUALIFIES: Record<string, string> = {
   "2e B": "Super Junior d'Huberson",
   "1er C": "Shangaï FC",
   "2e C": "J.U.D MC",
+  "1er D": "Phéno Star",
+  "2e D": "FC Sissoko",
 };
 
 export const FINALE: RencontreFinale = { code: "Finale", date: "Dim. 3 janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
