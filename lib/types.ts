@@ -60,6 +60,8 @@ export interface Match {
   hdm_joueur_id?: string | null;
   hdm_nom?: string | null;
   hdm_club_id?: string | null;
+  /** Équipe déclarée forfait : score homologué 1-0, sans effet sur la différence de buts. */
+  forfait?: "domicile" | "exterieur" | null;
 }
 
 /** Composition d'une équipe pour un match (identifiants des joueurs). */

@@ -43,6 +43,7 @@ export function MatchCard({ match, clubs }: { match: Match; clubs: Map<string, C
         </span>
         {tab && <span className="small">Tirs au but entre parenthèses</span>}
         {match.statut === "terminé" && !match.resultat_valide && <span className="small">Résultat provisoire</span>}
+        {match.forfait && <span className="small">Victoire par forfait ({(match.forfait === "domicile" ? clubs.get(match.club_domicile) : clubs.get(match.club_exterieur))?.nom} absent)</span>}
         <Link className="small" href={`/matchs/${match.id}`}>{match.statut === "en cours" ? "Suivre en direct" : "Détails du match"}</Link>
         <a className="small" href={lienWhatsApp(`${titre} · BÊGNANAN DALOA CUP`)} target="_blank" rel="noopener">
           Partager
