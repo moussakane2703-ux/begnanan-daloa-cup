@@ -42,9 +42,10 @@ export const COTE_DROIT = {
 /**
  * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules), avec leur logo dans /public/clubs.
  * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
- * Au 13/12/2026 : poules A à G terminées (D : Sissoko devant Albiceleste à la confrontation directe ;
- * E : Révolution devant Hafia au goal-average ; F : Milito Orly devant Dakota à la confrontation directe).
- * Poule H : Dream Team FC est qualifié mais son rang n'est pas encore connu.
+ * Au 14/12/2026 : toutes les poules sont terminées (D : Sissoko devant Albiceleste à la confrontation directe ;
+ * E : Révolution devant Hafia au goal-average ; F : Milito Orly devant Dakota au goal-average ;
+ * H : Dream Team FC, FC Barça et Cissoko Renaissance à 6 pts, départagés au goal-average général (+4, +1, 0),
+ * le forfait Dream Team–Cissoko ne comptant pas dans la différence de buts).
  */
 export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
   "1er A": { nom: "Soweto MC", logo: "/clubs/soweto-mc.webp" },
@@ -61,6 +62,8 @@ export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
   "2e F": { nom: "FC Milito Orly", logo: "/clubs/fc-milito-orly.webp" },
   "1er G": { nom: "Ségou", logo: "/clubs/segou.webp" },
   "2e G": { nom: "Texas MC", logo: "/clubs/texas-mc.webp" },
+  "1er H": { nom: "Dream Team FC", logo: "/clubs/dream-team-fc.webp" },
+  "2e H": { nom: "FC Barça", logo: "/clubs/fc-barca.webp" },
 };
 
 export const FINALE: RencontreFinale = { code: "Finale", date: "Dim. 3 janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
