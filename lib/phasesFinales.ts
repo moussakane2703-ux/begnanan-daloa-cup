@@ -43,7 +43,7 @@ export const COTE_DROIT = {
  * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules), avec leur logo dans /public/clubs.
  * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
  * Au 11/12/2026 : poules A, B, C et D terminées (D : Sissoko devant Albiceleste à la confrontation directe).
- * Team Gboguhé est qualifié en poule F mais son rang ne sera connu que le 13/12.
+ * Au 14/12/2026 : poule F terminée (Dakota FC gagne 1-0 par forfait contre Team Gboguhé ; Diamant 0-0 Milito Orly).
  */
 export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
   "1er A": { nom: "Soweto MC", logo: "/clubs/soweto-mc.webp" },
@@ -54,6 +54,8 @@ export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
   "2e C": { nom: "J.U.D MC", logo: "/clubs/j-u-d-mc.webp" },
   "1er D": { nom: "Phéno Star", logo: "/clubs/pheno-star.webp" },
   "2e D": { nom: "FC Sissoko", logo: "/clubs/fc-sissoko.webp" },
+  "1er F": { nom: "Team Gboguhé", logo: "/clubs/stamafo-gboguhe-fc.webp" },
+  "2e F": { nom: "FC Milito Orly", logo: "/clubs/fc-milito-orly.webp" },
 };
 
 export const FINALE: RencontreFinale = { code: "Finale", date: "Dim. 3 janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
