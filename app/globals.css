@@ -968,6 +968,9 @@ a.partenaire:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .tfx-ok img{width:calc(34 * var(--u));height:calc(34 * var(--u));object-fit:contain;flex:none}
 .tfx-ok span{flex:1;min-width:0}
 .tfx-ok small{flex:none;font-size:calc(12 * var(--u));font-weight:800;color:#fff;background:#11802c;border-radius:calc(6 * var(--u));padding:calc(3 * var(--u)) calc(6 * var(--u))}
+.tfx-sc{flex:none;font-style:normal;font-weight:900;font-size:calc(20 * var(--u));color:#fff;background:#0b5c1f;border-radius:calc(6 * var(--u));padding:calc(2 * var(--u)) calc(8 * var(--u))}
+.tfx-gagne .tfx-sc{background:#f5c400;color:#063d14}
+.tfx-perd{opacity:.55}
 .tfx-p .tfx-t{font-size:calc(14.5 * var(--u));padding:calc(8 * var(--u)) calc(10 * var(--u))}
 .tfx-p .tfx-eq{font-size:calc(19 * var(--u))}
 .tfx-f{border:calc(5 * var(--u)) solid #f5c400;border-radius:calc(20 * var(--u))}

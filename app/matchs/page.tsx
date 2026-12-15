@@ -32,7 +32,7 @@ export default async function Matchs() {
             <p>Les 2 premiers de chaque poule sont qualifiés pour les 8es de finale. Un 1er et un 2e de la même poule ne peuvent se retrouver qu&apos;en finale.</p>
           </div>
         </div>
-        <TableauFinal />
+        <TableauFinal matchs={matchs} clubs={clubs} />
         <p className="small" style={{ marginTop: 12 }}>
           <a href="/calendrier/tableau-phases-finales.jpg" download>Télécharger l&apos;affiche du tableau (JPG)</a>
         </p>
