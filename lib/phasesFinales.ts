@@ -40,6 +40,8 @@ export const COTE_DROIT = {
 } satisfies Record<string, RencontreFinale[] | RencontreFinale>;
 
 /**
+ * Qualifiés des poules (noms et logos de l'affiche). Les tours suivants se remplissent tout seuls à partir
+ * des résultats (lib/tableauFinal.ts et migration 0022) : rien à saisir à la main après les 8es.
  * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules), avec leur logo dans /public/clubs.
  * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
  * Au 14/12/2026 : toutes les poules sont terminées (D : Sissoko devant Albiceleste à la confrontation directe ;
