@@ -41,7 +41,7 @@ export const COTE_DROIT = {
 
 /**
  * Équipes déjà sûres de leur place (mise à jour à la main au fil des poules), avec leur logo dans /public/clubs.
- * Une place absente de la liste reste affichée « 1er X » / « 2e X ».
+ * Une place absente de la liste reste affichée « 1er X » / « 2e X » (ou « Vainq. 8e N »).
  * Au 14/12/2026 : toutes les poules sont terminées (D : Sissoko devant Albiceleste à la confrontation directe ;
  * E : Révolution devant Hafia au goal-average ; F : Milito Orly devant Dakota au goal-average ;
  * H : Dream Team FC, FC Barça et Cissoko Renaissance à 6 pts, départagés au goal-average général (+4, +1, 0),
@@ -64,6 +64,9 @@ export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
   "2e G": { nom: "Texas MC", logo: "/clubs/texas-mc.webp" },
   "1er H": { nom: "Dream Team FC", logo: "/clubs/dream-team-fc.webp" },
   "2e H": { nom: "FC Barça", logo: "/clubs/fc-barca.webp" },
+  // Vainqueurs des huitièmes, placés à la main en quart de finale.
+  "Vainq. 8e 1": { nom: "Soweto MC", logo: "/clubs/soweto-mc.webp" }, // 1-0 contre Super Junior d'Huberson (15/12)
+  "Vainq. 8e 2": { nom: "Abattoire FC", logo: "/clubs/abattoire-fc.webp" }, // 0-0, 2-1 aux tirs au but contre Orly MC (16/12)
 };
 
 export const FINALE: RencontreFinale = { code: "Finale", date: "Dim. 3 janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
