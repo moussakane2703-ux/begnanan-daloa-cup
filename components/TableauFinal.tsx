@@ -103,7 +103,7 @@ export function TableauFinal() {
             <Equipe place={FINALE.equipes[0]} />
             <Equipe place={FINALE.equipes[1]} />
           </div>
-          <div className="tfx-pied">Un match par jour à 16 h · Espace CP1–Orly, Daloa · Suivez en live sur TikTok : <b>begnanan_daloa_cup</b></div>
+          <div className="tfx-pied">Aucun match le 31 décembre · Espace CP1–Orly, Daloa · Suivez en live sur TikTok : <b>begnanan_daloa_cup</b></div>
         </div>
       </div>
     </div>
