@@ -6,7 +6,7 @@ const TOURNOI_PAR_DEFAUT: Tournoi = {
   nom: "BÊGNANAN DALOA CUP",
   lieu: "Espace CP1–Orly, Daloa",
   date_debut: "2026-11-22",
-  date_fin: "2027-01-01",
+  date_fin: "2027-01-10",
   dates_confirmees: false,
   accroche:
     "32 équipes, un terrain de latérite et un seul trophée. Suivez les matchs, les résultats et les classements de la compétition, en direct depuis votre téléphone.",
