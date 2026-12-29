@@ -73,6 +73,7 @@ export const QUALIFIES: Record<string, { nom: string; logo: string }> = {
   "Vainq. 8e 4": { nom: "J.U.D MC", logo: "/clubs/j-u-d-mc.webp" }, // 1-0 contre Phéno Star, but de Mr Le Ministre (18/12)
   "Vainq. 8e 5": { nom: "FC Milito Orly", logo: "/clubs/fc-milito-orly.webp" }, // 0-0, 2-1 aux tirs au but contre FC Phénix (19/12)
   "Vainq. 8e 6": { nom: "FC Révolution", logo: "/clubs/fc-revolution.webp" }, // 1-0 contre Team Gboguhé (20/12)
+  "Vainq. 8e 8": { nom: "Dream Team FC", logo: "/clubs/dream-team-fc.webp" }, // 2-0 contre Texas MC, buts de Bakary et Kessié (28/12)
 };
 
 export const FINALE: RencontreFinale = { code: "Finale", date: "Dim. 10 janvier 2027 · 16 h", equipes: ["Vainq. demie 1", "Vainq. demie 2"] };
