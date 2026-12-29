@@ -35,6 +35,11 @@ test("prolongations", () => {
   assert.deepEqual(detailScore(match(), ev, 20), { mt1: [1, 0], mt2: [0, 1], prol: [1, 0] });
 });
 
+test("tirs au but juste après la 2e MT : pas de ligne prolongations", () => {
+  const m = match({ buts_domicile: 0, buts_exterieur: 0, periode: "tab", tab_domicile: 2, tab_exterieur: 1 });
+  assert.deepEqual(detailScore(m, [], 20), { mt1: [0, 0], mt2: [0, 0], prol: null });
+});
+
 test("buteurs regroupés par joueur", () => {
   const ev = [but("a", { minute: 3 }), but("a", { minute: 18 }), but("a", { joueur_nom: "Traoré", type: "csc", minute: 30 }), but("b")];
   assert.deepEqual(buteursEquipe(ev, "m", "a"), [

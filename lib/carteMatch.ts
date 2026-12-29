@@ -39,7 +39,8 @@ export function detailScore(m: Match, evenements: EvenementMatch[], miTemps: num
         buts.filter((e, i) => ps.includes(periodes[i]!) && e.club_id === m.club_domicile).length,
         buts.filter((e, i) => ps.includes(periodes[i]!) && e.club_id === m.club_exterieur).length,
       ];
-      const prolongations = m.periode === "prol1" || m.periode === "prol2" || m.periode === "tab" || periodes.some((p) => p === "prol1" || p === "prol2");
+      // Les tirs au but peuvent suivre directement la 2e MT : seule une période de prolongation jouée l'affiche.
+      const prolongations = m.periode === "prol1" || m.periode === "prol2" || periodes.some((p) => p === "prol1" || p === "prol2");
       return { mt1: compter(["mt1"]), mt2: compter(["mt2"]), prol: prolongations ? compter(["prol1", "prol2"]) : null };
     }
   }
